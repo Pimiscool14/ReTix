@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReTix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#/login">
+        <span class="mark" aria-hidden="true"></span>
+        ReTix
+      </a>
+      <nav class="nav">
+        <a id="nav-login" href="#/login">Log in</a>
+        <a id="nav-signup" class="nav-button" href="#/signup">Create account</a>
+        <button id="nav-logout" type="button" hidden>Log out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-login" class="card">
+        <h1>Log in</h1>
+        <p class="lede">Same username you use in the headset.</p>
+        <form id="login-form">
+          <label>
+            Username
+            <input name="username" autocomplete="username" maxlength="20" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" maxlength="32" required />
+          </label>
+          <label class="check">
+            <input name="remember" type="checkbox" checked />
+            Keep me signed in on this browser
+          </label>
+          <p id="login-status" class="status" role="status"></p>
+          <button type="submit">Log in</button>
+        </form>
+        <p class="switch">New here? <a href="#/signup">Create an account</a></p>
+      </section>
+
+      <section id="view-signup" class="card" hidden>
+        <h1>Create account</h1>
+        <p class="lede">Letters and numbers, 3 to 20 characters. This is the name above your head in-game.</p>
+        <form id="signup-form">
+          <label>
+            Username
+            <input name="username" autocomplete="username" maxlength="20" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="new-password" maxlength="32" required />
+          </label>
+          <label>
+            Confirm password
+            <input name="confirm" type="password" autocomplete="new-password" maxlength="32" required />
+          </label>
+          <label>
+            Email <span class="optional">optional, for password reset later</span>
+            <input name="email" type="email" autocomplete="email" />
+          </label>
+          <p id="signup-status" class="status" role="status"></p>
+          <button type="submit">Create account</button>
+        </form>
+        <p class="switch">Already have one? <a href="#/login">Log in</a></p>
+      </section>
+
+      <section id="view-profile" class="card profile" hidden>
+        <p id="profile-status" class="status" role="status"></p>
+        <div id="profile-body" hidden>
+          <div class="who">
+            <div id="avatar" class="avatar" aria-hidden="true"></div>
+            <div>
+              <h1 id="display-name"></h1>
+              <p id="handle" class="handle"></p>
+            </div>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Username</dt>
+              <dd id="fact-username"></dd>
+            </div>
+            <div>
+              <dt>PlayFab ID</dt>
+              <dd id="fact-id"></dd>
+            </div>
+            <div>
+              <dt>Joined</dt>
+              <dd id="fact-created"></dd>
+            </div>
+            <div>
+              <dt>Last login</dt>
+              <dd id="fact-login"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
