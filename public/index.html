@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#" id="home">Ret<b>ix</b></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="text" placeholder="Zoek een speler" aria-label="Zoek een speler" maxlength="20" autocomplete="off">
+      <button type="submit">Zoeken</button>
+    </form>
+    <button class="ghost hidden" id="logoutBtn" type="button">Uitloggen</button>
+  </div>
+</header>
+
+<main>
+  <!-- Inloggen / registreren -->
+  <section id="viewAuth" class="panel narrow hidden">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabLogin" aria-selected="true">Inloggen</button>
+      <button type="button" role="tab" id="tabRegister" aria-selected="false">Account maken</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <label for="username">Gebruikersnaam</label>
+      <input id="username" name="username" minlength="3" maxlength="20" required autocomplete="username">
+      <label for="password">Wachtwoord</label>
+      <input id="password" name="password" type="password" minlength="6" maxlength="32" required autocomplete="current-password">
+      <p class="hint" id="authHint">Gebruik dezelfde gegevens als in de game.</p>
+      <button class="green" id="authSubmit" type="submit">Inloggen</button>
+      <div class="msg" id="authMsg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Eigen profiel -->
+  <section id="viewMe" class="hidden">
+    <div class="panel">
+      <div class="row">
+        <div class="avatar" id="meAvatar"></div>
+        <div class="info">
+          <h1 id="meName"></h1>
+          <p class="hint" id="meSince"></p>
+          <h2>Over mij</h2>
+          <div class="bio" id="meBio"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Bio aanpassen</h2>
+      <form id="bioForm">
+        <label for="bioInput">Wat wil je over jezelf vertellen?</label>
+        <textarea id="bioInput" maxlength="80"></textarea>
+        <div class="count"><span id="bioCount">0</span>/80</div>
+        <button class="green" id="bioSave" type="submit">Bio opslaan</button>
+        <div class="msg" id="bioMsg" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Publiek profiel -->
+  <section id="viewUser" class="hidden">
+    <div class="panel">
+      <div class="row">
+        <div class="avatar" id="uAvatar"></div>
+        <div class="info">
+          <h1 id="uName"></h1>
+          <p class="hint" id="uSince"></p>
+          <h2>Over mij</h2>
+          <div class="bio" id="uBio"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel hidden" id="viewMsg"><p id="viewMsgText" class="plain"></p></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
